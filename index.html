@@ -770,15 +770,16 @@
           continue;
         }
 
-        // 프롤로그 (## [프롤로그] ...)
+       // 프롤로그 (## [프롤로그] ...)
         const proMatch = trimmed.match(/^## \[프롤로그\]\s*(.+)$/);
         if (proMatch) {
           pushCurrent();
           const parts = proMatch[1].split(",");
-          const period = parts.length > 1 ? parts[0].trim() : "1915년 3월";
-          const title = parts.length > 1 ? "프롤로그 : " + parts.slice(1).join(",").trim() : "프롤로그 : " + proMatch[1].trim();
+          const period = parts.length > 1 ? parts[0].trim() : proMatch[1].trim();
+          const title = parts.length > 1 ? "프롤로그 : " + parts.slice(1).join(",").trim() : "프롤로그";
           currentChap = { id: "prologue", act: "PROLOGUE", title, period, lines: [] };
           continue;
+        }
         }
 
         // 에필로그 (## [에필로그] ...)
